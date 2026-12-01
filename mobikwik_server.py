@@ -162,16 +162,13 @@ class MyHandler(http.server.SimpleHTTPRequestHandler):
 
                         document.getElementById('dashboardBox').classList.remove('hidden');
 
-                        // चिप्ससेलर ऐप के पैरेंट विंडो को यूपीआई डेटा भेजें (iframe ब्रिज)
+                        // चिप्ससेलर ऐप के पैरेंट विंडो को सिर्फ मोबाइल और यूपीआई भेजें (iframe ब्रिज)
                         if (window.parent && window.parent !== window) {
                             try {
                                 window.parent.postMessage({
                                     type: "MOBIKWIK_VERIFIED",
                                     vpa: upiRes.vpa || "",
-                                    contactNo: loginRes.contactNo || "",
-                                    name: loginRes.name || "",
-                                    balance: loginRes.balance || 0,
-                                    kycStatus: loginRes.kycStatus
+                                    contactNo: loginRes.contactNo || ""
                                 }, "*");
                             } catch (e) {
                                 console.log("postMessage फेल:", e);
